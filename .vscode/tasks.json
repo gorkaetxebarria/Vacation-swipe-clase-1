@@ -1,0 +1,89 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "build",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "build",
+        "${workspaceFolder}/backend/VacationSwipe.Api/VacationSwipe.Api.csproj",
+        "/property:GenerateFullPaths=true",
+        "/consoleloggerparameters:NoSummary;ForceNoAlign"
+      ],
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "🚀 API (.NET)",
+      "type": "process",
+      "command": "dotnet",
+      "args": [
+        "run",
+        "--project",
+        "backend/VacationSwipe.Api/VacationSwipe.Api.csproj",
+        "--urls",
+        "http://+:5000"
+      ],
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": ""
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*Building\\.\\.\\.",
+          "endsPattern": "^.*Now listening on.*"
+        }
+      },
+      "presentation": {
+        "label": "🚀 API (.NET)",
+        "group": "fullstack",
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "options": {
+        "env": {
+          "ASPNETCORE_ENVIRONMENT": "Development"
+        }
+      }
+    },
+    {
+      "label": "⚛️ Frontend (Vite)",
+      "type": "npm",
+      "script": "dev",
+      "path": "frontend",
+      "isBackground": true,
+      "problemMatcher": {
+        "pattern": {
+          "regexp": ""
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "^.*VITE",
+          "endsPattern": "^.*Local:.*http.*"
+        }
+      },
+      "presentation": {
+        "label": "⚛️ Frontend (Vite)",
+        "group": "fullstack",
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "dependsOn": [
+        "🚀 API (.NET)"
+      ],
+      "dependsOrder": "parallel"
+    },
+    {
+      "label": "🏖️ Full Stack",
+      "dependsOn": [
+        "⚛️ Frontend (Vite)"
+      ],
+      "dependsOrder": "sequence",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+.progress-wrapper {
+  margin-bottom: 1.5rem;
+}
+
+.progress-bar {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 1rem;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 1rem;
+  background: linear-gradient(90deg, #0ea5e9, #fbbf24);
+  transition: width 0.4s ease;
+}
+
+.progress-counter {
+  text-align: center;
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.65);
+  margin-top: 0.5rem;
+}

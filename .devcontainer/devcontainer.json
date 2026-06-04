@@ -1,0 +1,62 @@
+{
+  "name": "🏖️ Vacation Swipe",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/vacation-swipe-clase-1",
+  // 🧩 Dev container features
+  "features": {
+    "ghcr.io/devcontainers/features/dotnet:2": {},
+    "ghcr.io/devcontainers/features/node:2": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/copilot-cli:": {}
+  },
+  // 🎨 VS Code customizations
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "ms-dotnettools.csharp",
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "humao.rest-client",
+        "eamodio.gitlens",
+        "ms-mssql.mssql"
+      ],
+      "settings": {
+        "dotnet.defaultSolution": "backend/VacationSwipe.Api.sln",
+        "editor.formatOnSave": true,
+        "editor.defaultFormatter": "esbenp.prettier-vscode",
+        "[csharp]": {
+          "editor.defaultFormatter": "ms-dotnettools.csharp"
+        }
+      }
+    }
+  },
+  // 🌐 Forwarded ports
+  "forwardPorts": [
+    5000,
+    5173,
+    1433
+  ],
+  "portsAttributes": {
+    "5000": {
+      "label": "🚀 API (.NET)",
+      "onAutoForward": "notify"
+    },
+    "5173": {
+      "label": "⚛️ Frontend (Vite)",
+      "onAutoForward": "silent"
+    },
+    "1433": {
+      "label": "🗄️ SQL Server",
+      "onAutoForward": "silent"
+    }
+  },
+  // 📦 Dependency installation
+  "postCreateCommand": "cd backend/VacationSwipe.Api && dotnet restore && dotnet tool restore",
+  "postStartCommand": "cd frontend && npm install",
+  // ▶️ Welcome message after attach
+  "postAttachCommand": "echo '✅ Dev container ready! 🌍'",
+  "remoteUser": "vscode"
+}
